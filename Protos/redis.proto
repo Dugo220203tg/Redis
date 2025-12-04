@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+import "domains/redis.proto";
+
+import "google/api/annotations.proto";
+
+option csharp_namespace = "ApiRabbit";
+
+package redis;
+service RedisService {
+  rpc SetRedisKey (SetRedisKeyRequest) returns (SetRedisKeyReply);
+  rpc GetRedisKey (GetRedisKeyRequest) returns (GetRedisKeyReply);
+}
+
+message SetRedisKeyRequest {
+  string key = 1;
+  string value = 2;
+}
+
+message SetRedisKeyReply {
+  bool success = 1;
+  string message = 2;
+}
+
+message GetRedisKeyRequest {
+  string key = 1;
+}
+
+message GetRedisKeyReply {
+  string value = 1;
+  bool found = 2;
+}
